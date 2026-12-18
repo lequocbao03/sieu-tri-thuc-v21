@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a101e">
+<title>SIÊU TRÍ THỨC — Arena</title>
+<style>
+:root{color-scheme:dark;--bg:#080e1b;--panel:#111b2c;--panel2:#0c1525;--line:#26354c;--text:#f5f8ff;--muted:#97a9bf;--cyan:#57e5de;--gold:#ffd27f;--green:#76edb3;--red:#ff7e90;--shadow:0 22px 64px #02071166}
+*{box-sizing:border-box}html{min-height:100%}body{margin:0;font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);background:radial-gradient(ellipse at 8% 0%,#11364788,transparent 45%),radial-gradient(ellipse at 95% 15%,#4f33194d,transparent 42%),var(--bg);min-height:100vh}
+button,input{font:inherit}button{cursor:pointer;color:var(--text);border:1px solid transparent;border-radius:12px;font-weight:750;min-height:46px;padding:12px 19px;transition:background .18s,transform .18s,box-shadow .18s;touch-action:manipulation}button:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.09)}button:active:not(:disabled){transform:translateY(1px)}button:disabled{opacity:.42;cursor:not-allowed}button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+input{color:var(--text);width:100%;padding:14px 15px;min-height:51px;border:1px solid #33465c;background:#091424;border-radius:11px;outline:none;transition:border-color .2s,box-shadow .2s}input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #57e5de15}input::placeholder{color:#728297}label{font-size:13px;font-weight:650;color:#d3ddeb;display:block}label input{margin-top:7px}h1,h2,h3,p{margin:0}small,.muted{color:var(--muted)}[hidden]{display:none!important}.app{max-width:1340px;margin:auto;padding:0 32px 32px}
+header{height:90px;display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid #213248;margin-bottom:34px}.brand{display:flex;align-items:center;gap:13px}.brand-mark{position:relative;display:grid;place-items:center;width:48px;height:48px;flex:0 0 48px;background:linear-gradient(145deg,#ffe6a3,#ce8c38);color:#152131;clip-path:polygon(16% 0,84% 0,100% 23%,100% 77%,84% 100%,16% 100%,0 77%,0 23%);font-size:29px;font-weight:950;line-height:1}.brand h1{font-size:clamp(16px,2.3vw,23px);font-weight:900;letter-spacing:.055em;color:#fff}.brand small{font-size:10px;font-weight:800;letter-spacing:.18em;color:var(--gold)}.header-right{display:flex;align-items:center;gap:12px}.connection{display:flex;align-items:center;gap:7px;color:var(--green);border:1px solid #2f634f;background:#162a2a;border-radius:99px;padding:7px 11px;font-size:11px;font-weight:800;white-space:nowrap}.dot{width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor}.connection.offline{color:var(--gold);border-color:#86683f;background:#322819}
+.panel{background:linear-gradient(145deg,#142135,#101a2b 55%,#101827);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);min-width:0}.primary{background:linear-gradient(115deg,#78f0df,#36c8d0);color:#081c28;border-color:#83f0ea55;box-shadow:0 8px 25px #24cfc825}.gold{background:linear-gradient(110deg,#ffe1a1,#e5a747);color:#211b10;box-shadow:0 8px 28px #e9b95126}.secondary{background:#17263a;border-color:#3a4e65;color:#e6f1fa}.danger{color:#ffc98f;background:#2c2530;border-color:#59443a}.actions{display:flex;gap:10px;flex-wrap:wrap}.actions>*{flex:1}.wide{width:100%}
+.entry-grid{display:grid;grid-template-columns:minmax(0,1.13fr) minmax(0,.87fr);gap:24px;align-items:stretch}.hero{position:relative;overflow:hidden;padding:clamp(28px,5vw,65px);min-height:570px;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(ellipse at 72% 15%,#20566a50,transparent 55%),linear-gradient(155deg,#122c3e,#101a2b 55%,#111821);border-color:#2c4d5c}.hero:after,.hero:before{content:"";position:absolute;pointer-events:none;right:-110px;top:-125px;border:1px solid #64e6db25;width:450px;height:450px;border-radius:50%}.hero:after{width:360px;height:360px;right:-65px;top:-80px;border-color:#f5c77b24}.hero-content{position:relative;z-index:1}.eyebrow{font-size:12px;font-weight:850;letter-spacing:.16em;color:var(--cyan);margin-bottom:16px;display:flex;align-items:center;gap:8px}.eyebrow:before{content:"";width:22px;height:2px;background:var(--cyan)}.hero h2{font-size:clamp(42px,6vw,88px);line-height:.99;letter-spacing:-.065em;font-weight:900;margin:12px 0 20px}.hero h2 span{color:var(--gold);display:block}.hero p{color:#afc0d1;font-size:17px;max-width:410px}.hero-emblem{height:155px;display:flex;align-items:center;justify-content:center;position:relative;margin:12px 0}.orbit{width:140px;height:140px;border-radius:50%;border:1px solid #61dfd655;display:grid;place-items:center;position:relative;box-shadow:0 0 50px #42b9c318,inset 0 0 40px #42b9c311}.orbit:before{position:absolute;content:"";inset:10px;border:1px dashed #eac77b66;border-radius:50%;animation:spin 35s linear infinite}.orb{width:100px;height:100px;border:1px solid #f8cf7f77;display:grid;place-items:center;border-radius:28px;transform:rotate(-8deg);background:linear-gradient(155deg,#1d4050,#142234);box-shadow:0 0 38px #f0c47d15}.orb span{transform:rotate(8deg);font-size:54px;color:var(--gold);font-weight:900;filter:drop-shadow(0 0 15px #f9c97866)}@keyframes spin{to{transform:rotate(360deg)}}.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;position:relative;z-index:1}.hero-stat{padding:12px 0;border-top:1px solid #3b5364}.hero-stat strong{font-size:30px;color:var(--text);font-weight:900;letter-spacing:-.06em;display:block}.hero-stat small{font-size:12px;color:#abc0d2}
+.join-panel{padding:clamp(24px,3vw,38px);display:flex;flex-direction:column;justify-content:center}.join-panel h2{font-size:27px;font-weight:850;letter-spacing:-.035em}.join-panel .intro{margin:4px 0 23px;color:var(--muted);font-size:14px}.field-group{margin:0 0 18px}.avatars{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px;margin-top:10px}.avatars button{background:#162338;border:1px solid #34465c;padding:0;min-height:42px;aspect-ratio:1;display:grid;place-items:center;font-size:22px;line-height:1;border-radius:10px}.avatars button.selected{border-color:#70e7df;background:#21454d;box-shadow:inset 0 0 0 1px var(--cyan),0 0 15px #56e3db1a}.join-panel .primary{margin-top:4px}.join-panel .gold{margin-top:12px}.join-note{text-align:center;font-size:12px;color:var(--muted);margin-top:14px}
+.game-top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}.room-group{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.room-code{border:1px solid #34475b;background:#102034;border-radius:10px;padding:8px 12px;font-size:12px;font-weight:850;letter-spacing:.02em;color:var(--cyan)}.phase-tag{font-size:12px;color:var(--muted);font-weight:700}.game-top .danger{min-height:38px;padding:8px 12px;font-size:12px;flex-shrink:0}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,340px);gap:22px;align-items:start}.stage{padding:27px;position:relative;overflow:hidden}.stage:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#57e5de,#4a7896,#f3ba64)}.sidebar{padding:21px;position:sticky;top:16px}.side-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:10px}.side-head h2{font-size:18px;letter-spacing:-.03em}.player-count{font-size:11px;background:#1c2b3f;color:#bad1e5;border:1px solid #30475b;padding:5px 9px;border-radius:7px;white-space:nowrap}.my-card{display:flex;gap:10px;align-items:center;background:linear-gradient(135deg,#153e46,#192d3e);border:1px solid #38626b;border-radius:13px;padding:13px;margin-bottom:17px}.my-avatar{width:42px;height:42px;background:#102b3b;border:1px solid #5b8e94;display:grid;place-items:center;font-size:24px;border-radius:12px;flex-shrink:0}.my-info{min-width:0;flex:1}.my-info strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}.my-info small{font-size:11px}.my-score{color:var(--gold);font-size:21px;font-weight:900;letter-spacing:-.04em;white-space:nowrap;font-variant-numeric:tabular-nums}.rank-list{display:flex;flex-direction:column;gap:7px;max-height:570px;overflow:auto;scrollbar-width:thin;scrollbar-color:#456079 transparent}.rank{display:grid;grid-template-columns:24px 34px minmax(0,1fr) auto;align-items:center;gap:8px;min-height:61px;padding:9px 7px;border-bottom:1px solid #26354c;border-radius:8px}.rank.leader{background:linear-gradient(90deg,#53402255,#1a2a3500);outline:1px solid #73562d70}.rank.me{background:#153b424e}.rank-position{font-weight:850;color:#93a9bf;font-size:12px;text-align:center}.rank.leader .rank-position{color:var(--gold)}.rank-avatar{display:grid;place-items:center;background:#1a2b40;width:34px;height:34px;border-radius:9px;font-size:20px}.rank-body{min-width:0}.rank-name{font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}.rank-bar{height:3px;background:#2c3b4d;border-radius:8px;overflow:hidden;margin-top:6px}.rank-bar div{height:100%;background:linear-gradient(90deg,#3cc8cf,#82e9c8);border-radius:8px}.rank strong{font-weight:850;font-size:14px;font-variant-numeric:tabular-nums;color:#dfebf5}.rank.leader strong{color:var(--gold)}.answered-tag{color:var(--green);font-size:12px;margin-left:4px}
+.progress-head{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px;font-weight:700;gap:10px}.progress-head strong{color:var(--text);font-size:13px}.progress{margin-top:9px;display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:3px}.progress span{height:5px;background:#2b3a4e;border-radius:3px}.progress span.past{background:#458b8b}.progress span.current{background:var(--cyan);box-shadow:0 0 9px #55e1d980}.meters{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:22px 0}.meter{padding:16px 18px;border-radius:15px;background:#0b1725;border:1px solid #304357;min-width:0;position:relative}.meter.gold-meter{background:radial-gradient(ellipse at 100% 0%,#8e623029,transparent 70%),#151c29;border-color:#59452e}.meter-label{font-size:11px;font-weight:850;letter-spacing:.10em;color:#9bb2c7;display:flex;gap:8px;align-items:center}.meter-label b{font-size:16px;line-height:1;color:var(--cyan)}.gold-meter .meter-label b{color:var(--gold)}.clock,.score{font-size:clamp(30px,4.5vw,49px);font-weight:900;letter-spacing:-.06em;line-height:1.2;font-variant-numeric:tabular-nums;margin:8px 0 13px;white-space:nowrap}.clock{color:#d8ffff}.score{color:var(--gold)}.track{height:8px;border-radius:10px;background:#22374a;overflow:hidden}.gold-meter .track{background:#473726}.fill{height:100%;border-radius:10px;width:100%;background:linear-gradient(90deg,#c68e3b,#ffe1a1);will-change:width}#timefill{background:linear-gradient(90deg,#2387a3,#6df4df)}.meter-note{font-size:11px;color:#9eafc1;margin-top:10px}
+.topics{display:flex;flex-wrap:wrap;gap:6px;min-width:0;margin:0 0 17px}.topic{font-size:11px;font-weight:650;padding:5px 9px;border:1px solid #35465a;border-radius:7px;background:#18283b;color:#b4c7d9}.topic.active{color:#86f2e3;border-color:#3a867f;background:#183e42}.q-card{border:1px solid #2c4358;padding:26px 26px 30px;background:radial-gradient(ellipse at 50% 0%,#1a3b4b40,transparent 70%),#0b1725;border-radius:17px;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:13px}.q-label{font-weight:850;font-size:11px;letter-spacing:.12em;color:var(--cyan)}.question{font-size:clamp(22px,3.25vw,33px);font-weight:800;line-height:1.42;letter-spacing:-.025em;overflow-wrap:anywhere;width:100%}.q-card.flash{animation:question-in .32s ease-out}@keyframes question-in{from{transform:translateY(5px);opacity:.65}to{transform:translateY(0);opacity:1}}
+.entry-answer{margin-top:20px}.answer-input{display:flex;gap:10px;align-items:stretch}.answer-input input{font-size:17px;min-height:56px;min-width:0}.answer-input button{flex-shrink:0;min-height:56px}.answer-hint{font-size:12px;color:var(--muted);margin-top:10px}.key{font-size:10px;padding:2px 5px;border:1px solid #547182;background:#31505b;border-radius:5px;color:#dff8f4;margin-left:4px;font-weight:800}
+#locked{margin-top:16px;padding:13px 15px;border-radius:11px;font-weight:750;border:1px solid #8c4c5b;background:#422332;color:#ffb1be}#locked.success{border-color:#397b5b;background:#17382f;color:var(--green)}.reveal{margin-top:18px;border:1px solid #3a796b;background:linear-gradient(130deg,#153e3e,#192f34);border-radius:15px;padding:21px;text-align:center}.reveal small{color:#8de3cf;font-weight:850;letter-spacing:.14em;font-size:11px}.reveal h2{color:#fff;font-size:clamp(23px,3.5vw,35px);margin:8px 0 9px;overflow-wrap:anywhere}.reveal p{font-weight:750}#previous{margin:15px 0 0;color:#99aabd;font-size:12px;overflow-wrap:anywhere}.stage-footer{display:flex;justify-content:space-between;gap:10px;align-items:center;border-top:1px solid #27384b;padding-top:16px;margin-top:24px;font-size:11px;color:var(--muted)}.lobby-view{text-align:center;padding:20px 18px 12px}.lobby-view .room-title{color:var(--text);font-size:18px;font-weight:800}.invite-code{font-size:clamp(42px,8vw,78px);font-weight:900;letter-spacing:.11em;color:var(--gold);margin:16px 0 8px;font-variant-numeric:tabular-nums;text-shadow:0 0 30px #edbf6c28}.lobby-view p{color:var(--muted);font-size:14px}.lobby-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:24px}.lobby-actions button{min-width:160px}.lobby-note{margin-top:13px!important;font-size:12px!important}.final-view{text-align:center}.winner-symbol{font-size:48px;line-height:1;margin:10px 0 14px}.final-title{font-size:13px;letter-spacing:.12em;color:var(--gold);font-weight:850}.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:stretch;margin-top:20px}.podium-item{min-width:0;background:#17263a;border:1px solid #34485a;border-radius:13px;padding:15px 8px;display:grid;gap:5px;text-align:center}.podium-item.winner{background:linear-gradient(150deg,#4b3826,#192b37);border-color:#a57b3c}.podium-item .medal{font-size:23px}.podium-item .face{font-size:28px}.podium-item .pod-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;font-weight:750}.podium-item .pod-score{color:var(--gold);font-weight:850;font-size:19px}.result-actions{margin-top:20px}.error{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);width:min(92vw,610px);background:#412839;border:1px solid #a3556b;color:#ffced5;padding:13px 16px;border-radius:12px;box-shadow:var(--shadow);font-size:13px;z-index:20;overflow-wrap:anywhere}.error:empty{display:none}footer{padding:25px 0 0;color:#687d93;font-size:11px;text-align:center;letter-spacing:.03em}
+@media(max-width:980px){.app{padding:0 20px 24px}.entry-grid{grid-template-columns:1fr 1fr;gap:16px}.hero{padding:32px}.avatars{grid-template-columns:repeat(4,1fr)}.layout{grid-template-columns:minmax(0,1fr) 285px;gap:14px}.stage{padding:20px}.sidebar{padding:16px}.meter{padding:13px}.question{font-size:24px}.answer-input button{padding:12px}.key{display:none}}
+@media(max-width:740px){header{height:72px;margin-bottom:20px}.app{padding:0 14px 24px}.brand-mark{width:40px;height:40px;flex-basis:40px;font-size:23px}.brand{gap:10px}.brand small{letter-spacing:.11em;font-size:9px}.entry-grid,.layout{grid-template-columns:1fr}.hero{min-height:0;padding:30px 22px}.hero h2{font-size:53px;margin:10px 0 12px}.hero p{font-size:14px}.hero-emblem{display:none}.hero-stats{margin-top:26px}.hero-stat strong{font-size:24px}.hero-stat small{font-size:10px}.join-panel{padding:24px}.avatars{grid-template-columns:repeat(8,1fr)}.sidebar{position:static}.rank-list{max-height:350px}.stage{padding:16px}.meters{gap:9px;margin:17px 0}.meter{padding:13px 10px}.meter-label{font-size:10px;letter-spacing:.04em}.meter-note{font-size:10px}.q-card{padding:20px 15px;min-height:165px}.question{font-size:22px}.answer-input{gap:7px}.answer-input input{font-size:16px;padding:12px}.answer-input button{padding:12px 14px;font-size:13px}.game-top{gap:8px;margin-bottom:12px}.room-group{gap:5px}.room-code{font-size:11px}.phase-tag{font-size:11px}.game-top .danger{font-size:11px;padding:7px 9px}.stage-footer{display:block}.progress{gap:2px}.podium{gap:6px}.podium-item{padding:12px 5px}.podium-item .pod-score{font-size:17px}}
+@media(max-width:390px){.avatars{grid-template-columns:repeat(4,1fr)}.brand h1{font-size:15px}.connection{font-size:10px;padding:5px 8px}.hero h2{font-size:44px}.clock,.score{font-size:32px}.answer-input{flex-wrap:wrap}.answer-input button{width:100%}.answer-input input{min-width:100%}.invite-code{letter-spacing:.07em}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+.back-button{min-height:38px;padding:8px 13px;font-size:13px;white-space:nowrap}.game-top{flex-wrap:wrap}@media(max-width:740px){.back-button{min-height:36px;font-size:12px;padding:7px 10px}}</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand"><div class="brand-mark" aria-hidden="true">S</div><div><h1>SIÊU TRÍ THỨC</h1><small>ARENA · V21</small></div></div>
+ <div class="header-right"><div class="connection" id="connection"><span class="dot"></span><span id="status">ONLINE</span></div></div>
+</header>
+<main>
+<div id="entry" class="entry-grid">
+ <section class="panel hero">
+  <div class="hero-content"><div class="eyebrow">ĐẤU TRƯỜNG KIẾN THỨC</div><h2>Thử thách<span>trí tuệ.</span></h2><p>So tài trực tuyến với bạn bè. Trả lời càng nhanh, ghi càng nhiều điểm.</p></div>
+  <div class="hero-emblem" aria-hidden="true"><div class="orbit"><div class="orb"><span>✦</span></div></div></div>
+  <div class="hero-stats"><div class="hero-stat"><strong>4.000</strong><small>Câu hỏi</small></div><div class="hero-stat"><strong>20s</strong><small>Mỗi câu</small></div><div class="hero-stat"><strong>30</strong><small>Câu mỗi ván</small></div></div>
+ </section>
+ <section class="panel join-panel"><h2>Vào đấu trường</h2><p class="intro">Tạo phòng riêng hoặc tham gia bằng mã mời.</p>
+  <form id="entryForm">
+   <div class="field-group"><label for="name">Biệt danh</label><input id="name" maxlength="24" placeholder="Nhập tên của bạn" required autocomplete="nickname"></div>
+   <div class="field-group"><label>Chọn avatar</label><div id="avatars" class="avatars"></div></div>
+   <div class="field-group"><label for="code">Mã phòng gồm 6 số</label><input id="code" maxlength="6" inputmode="numeric" pattern="[0-9]{6}" placeholder="Nhập mã khi tham gia" autocomplete="off"></div>
+   <button type="submit" id="join" class="primary wide">Vào phòng →</button>
+   <button type="button" id="create" class="gold wide">+ Tạo phòng mới</button>
+  </form>
+  <p class="join-note">Từ 2 đến 50 người chơi mỗi phòng</p>
+ </section>
+</div>
+<div id="game" hidden>
+ <div class="game-top"><div class="room-group"><button id="back" class="secondary back-button" type="button">← Trở về</button><span id="heading" class="room-code"></span><span id="phaseTag" class="phase-tag"></span></div><button id="reset" class="danger" hidden>↻ Tạo lại phòng</button></div>
+ <div class="layout">
+  <section class="panel stage">
+   <div id="lobbyView" class="lobby-view" hidden><div class="room-title">Phòng chờ</div><div id="lobbyCode" class="invite-code"></div><p id="lobbyMessage"></p><div class="lobby-actions"><button id="copy" class="secondary">Sao chép link mời</button><button id="start" class="gold" hidden>Bắt đầu trận đấu →</button></div><p id="lobbyNote" class="lobby-note"></p></div>
+   <div id="playView" hidden>
+    <div class="progress-head"><strong id="roundText">Câu 1 / 30</strong><span id="roundStatus">Đang trả lời</span></div><div class="progress" id="progress" aria-hidden="true"></div>
+    <div id="timing" class="meters">
+     <div class="meter"><div class="meter-label"><b>◷</b><span id="clockLabel">THỜI GIAN</span></div><div id="clock" class="clock">20.0s</div><div class="track"><div id="timefill" class="fill"></div></div><div id="clockNote" class="meter-note">20 giây để trả lời</div></div>
+     <div class="meter gold-meter"><div class="meter-label"><b>✦</b><span id="pointLabel">ĐIỂM CÒN LẠI</span></div><div id="points" class="score">1.000</div><div class="track"><div id="fill" class="fill"></div></div><div id="pointNote" class="meter-note">Trả lời nhanh để ghi điểm</div></div>
+    </div>
+    <div id="topics" class="topics"></div>
+    <div id="questionCard" class="q-card"><div id="category" class="q-label"></div><h2 id="question" class="question"></h2></div>
+    <form id="form" class="entry-answer" hidden><label for="answer" style="margin-bottom:7px">Đáp án của bạn</label><div class="answer-input"><input id="answer" maxlength="150" autocomplete="off" placeholder="Gõ đáp án..." required><button class="primary" id="send" type="submit">Gửi đáp án <span class="key">ENTER</span></button></div><p class="answer-hint">Có dấu hoặc không dấu · Sai được nhập lại</p></form>
+    <div id="locked" role="status" hidden></div>
+    <div id="reveal" class="reveal" hidden><small>ĐÁP ÁN ĐÚNG</small><h2 id="correct"></h2><p id="earned"></p></div>
+    <p id="previous" hidden></p>
+   </div>
+   <div id="finalView" class="final-view" hidden><div class="winner-symbol" aria-hidden="true">🏆</div><div class="final-title">KẾT QUẢ CHUNG CUỘC</div><div class="q-card" style="margin-top:15px;min-height:125px"><h2 class="question" id="winner"></h2><p id="winnerScore" style="color:var(--gold);font-weight:800;font-size:20px"></p></div><div class="podium" id="podium"></div><div class="actions result-actions"><button class="gold" id="again" hidden>Chơi ván mới →</button></div><p class="muted" id="finalNote" style="margin-top:14px;font-size:13px"></p></div>
+   <div class="stage-footer"><span id="bankInfo"></span></div>
+  </section>
+  <aside class="panel sidebar"><div class="side-head"><h2>🏆 Bảng xếp hạng</h2><span id="playerCount" class="player-count"></span></div><div class="my-card"><div class="my-avatar" id="myAvatar"></div><div class="my-info"><strong id="myName"></strong><small id="myRank">Điểm của bạn</small></div><strong id="myScore" class="my-score">0</strong></div><div id="rank" class="rank-list"></div></aside>
+ </div>
+</div>
+<p class="error" id="error" role="alert"></p>
+</main>
+<footer>SIÊU TRÍ THỨC · ĐẤU TRƯỜNG ONLINE</footer>
+</div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const fmt=n=>Number(n||0).toLocaleString('vi-VN');
+const make=(tag,cls,txt)=>{let e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e};
+let session=null, avatar='🐉', busy=false, phase='', deadline=0, current=null,lastRevision=-1,questionKey='',generation=0,pending=Promise.resolve(),polling=null,copyTimer;
+const avatars=['🐉','🦊','🐼','🐯','🦁','🐸','🐱','🐶','🦉','🐧','🐙','🦄','🤖','👻','🚀','🌟'];
+const avatarLabels=['Rồng','Cáo','Gấu trúc','Hổ','Sư tử','Ếch','Mèo','Chó','Cú','Chim cánh cụt','Bạch tuộc','Kỳ lân','Robot','Ma','Tên lửa','Ngôi sao'];
+for(const [i,a] of avatars.entries()){
+ const b=make('button',a===avatar?'selected':'',a);b.type='button';b.setAttribute('aria-label',avatarLabels[i]);b.setAttribute('aria-pressed',a===avatar?'true':'false');
+ b.onclick=()=>{avatar=a;for(const x of $('avatars').children){x.classList.toggle('selected',x===b);x.setAttribute('aria-pressed',String(x===b))}};
+ $('avatars').append(b);
+}
+$('code').value=new URLSearchParams(location.search).get('room')||'';
+$('code').addEventListener('input',()=>{$('code').value=$('code').value.replace(/\D/g,'').slice(0,6)});
+async function api(path,data={},sess=session,signal){
+ const started=performance.now();
+ const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...sess,...data}),signal});
+ const s=await r.json();if(!r.ok||s.error)throw Error(s.error||'Không thể kết nối máy chủ');
+ return {s,latency:(performance.now()-started)/2};
+}
+function error(message=''){$('error').textContent=message}
+function connected(ok){$('status').textContent=ok?'ONLINE':'ĐANG KẾT NỐI';$('connection').classList.toggle('offline',!ok)}
+async function enter(path){
+ if(busy)return;
+ if(!$('name').value.trim()){error('Nhập biệt danh của bạn.');$('name').focus();return}
+ if(path==='/join'&&!/^\d{6}$/.test($('code').value)){error('Nhập đúng mã phòng gồm 6 số.');$('code').focus();return}
+ busy=true;$('create').disabled=$('join').disabled=true;
+ try{const {s}=await api(path,{name:$('name').value,code:$('code').value,avatar},null);
+ session=s;generation++;lastRevision=-1;questionKey='';current=null;phase='';pending=Promise.resolve();
+ $('entry').hidden=true;$('game').hidden=false;error();await sync();
+ }catch(e){error(e.message)}finally{busy=false;$('create').disabled=$('join').disabled=false}
+}
+$('create').onclick=()=>enter('/create');
+$('entryForm').onsubmit=e=>{e.preventDefault();enter('/join')};
+async function sync(){
+ if(!session||polling===generation)return;const g=generation;polling=g;
+ try{const {s,latency}=await api('/state');if(g===generation){render(s,latency);connected(true);}}
+ catch(e){if(g===generation){connected(false);error(e.message)}}
+ finally{if(polling===g)polling=null}
+}
+setInterval(sync,350);
+function render(s,latency=0){
+ if(s.revision<lastRevision)return;
+ const key=s.match+':'+s.index,fresh=key!==questionKey,phaseChanged=phase!==s.phase,changed=s.revision!==lastRevision||phaseChanged||fresh;
+ const actualEnd=performance.now()+Math.max(0,s.remaining-latency);
+ deadline=actualEnd;
+ lastRevision=s.revision;current=s;phase=s.phase;questionKey=key;
+ const played=phase==='play',reveal=phase==='reveal',lobby=phase==='lobby',done=phase==='done';
+ if(!changed)return;
+ $('heading').textContent='PHÒNG '+s.code;
+ $('phaseTag').textContent=lobby?'Đang chờ':done?'Đã kết thúc':reveal?'Công bố đáp án':'Đang thi đấu';
+ $('lobbyView').hidden=!lobby;$('playView').hidden=!(played||reveal);$('finalView').hidden=!done;
+ $('reset').hidden=!s.host||lobby;
+ $('start').hidden=!s.host;$('start').disabled=s.players.length<2;
+ $('lobbyCode').textContent=s.code;
+ $('lobbyMessage').textContent=s.players.length<2?'Mời ít nhất một người nữa để bắt đầu.':s.host?'Mọi người đã sẵn sàng. Bạn có thể bắt đầu!':'Chờ chủ phòng bắt đầu trận đấu.';
+ $('lobbyNote').textContent='Mỗi ván chọn 3 chủ đề, 30 câu hỏi mới.';
+ $('roundText').textContent='Câu '+(s.index+1)+' / 30';
+ $('roundStatus').textContent=reveal?'Công bố đáp án':s.answered?'Đã trả lời đúng':'Đang trả lời';
+ if(played||reveal){
+  $('progress').replaceChildren(...Array.from({length:30},(_,i)=>make('span',i<s.index?'past':i===s.index?'current':'')));
+  $('topics').replaceChildren(...s.topics.map(t=>make('span','topic'+(t===s.category?' active':''),t)));
+  $('category').textContent=s.category;
+  $('question').textContent=s.question;
+  $('clockLabel').textContent=reveal?(s.index===29?'ĐẾN KẾT QUẢ':'CÂU TIẾP THEO'):'THỜI GIAN';
+  $('pointLabel').textContent=reveal?'ĐIỂM VỪA NHẬN':'ĐIỂM CÒN LẠI';
+  $('clockNote').textContent=reveal?'Tự động chuyển sau 3 giây':'20 giây để trả lời';
+  $('pointNote').textContent=reveal?'Kết quả câu hiện tại':'Trả lời nhanh để ghi điểm';
+ }
+ $('reveal').hidden=!reveal;
+ if(reveal){$('correct').textContent=s.previous?.answer||'';$('earned').textContent=s.answered?'✓ Chính xác! +'+fmt(s.delta)+' điểm':'Hết thời gian · +0 điểm';$('earned').style.color=s.answered?'var(--green)':'var(--red)'}
+ $('previous').textContent=played&&s.previous?'Đáp án câu trước: '+s.previous.answer:'';
+ $('previous').hidden=!(played&&s.previous);
+ $('form').hidden=!played||s.answered;
+ $('locked').hidden=!played||!s.attempts;
+ if(played&&s.attempts){$('locked').textContent=s.answered?'✓ Chính xác! +'+fmt(s.delta)+' điểm. Chờ câu tiếp theo.':'✗ Chưa chính xác. Nhập lại đáp án!';$('locked').classList.toggle('success',s.answered)}
+ if(fresh||phaseChanged){$('answer').value='';if(played){$('questionCard').classList.remove('flash');void $('questionCard').offsetWidth;$('questionCard').classList.add('flash');$('answer').focus({preventScroll:true})}}
+ $('bankInfo').textContent=fmt(s.bankSize)+' câu trong kho · '+fmt(s.usedCount)+' câu đã dành cho phòng này';
+ const list=[...s.players].sort((a,b)=>b.score-a.score);
+ $('playerCount').textContent=s.players.length+' người chơi';
+ const me=list.find(p=>p.me);if(me){$('myAvatar').textContent=me.avatar;$('myName').textContent=me.name;$('myRank').textContent='Hạng '+(1+list.findIndex(x=>x.score===me.score))+' · Điểm của bạn';$('myScore').textContent=fmt(me.score)}
+ $('rank').replaceChildren(...list.map(p=>{
+  let n=1+list.findIndex(x=>x.score===p.score);
+  const d=make('div','rank'+(n===1&&!lobby?' leader':'')+(p.me?' me':''));
+  d.append(make('span','rank-position',done&&n<=3?['🥇','🥈','🥉'][n-1]:String(n)),make('span','rank-avatar',p.avatar));
+  const body=make('div','rank-body'),name=make('span','rank-name',p.name+(p.me?' (Bạn)':''));name.title=p.name;
+  if((played||reveal)&&p.answered)name.append(make('span','answered-tag','✓'));
+  const bar=make('div','rank-bar'),fill=make('div');fill.style.width=(list[0].score?100*p.score/list[0].score:0)+'%';bar.append(fill);body.append(name,bar);d.append(body,make('strong','',fmt(p.score)));return d;
+ }));
+ $('again').hidden=!done||!s.host;
+ if(done){let best=list[0].score;$('winner').textContent=list.filter(p=>p.score===best).map(p=>p.avatar+' '+p.name).join(', ');$('winnerScore').textContent=fmt(best)+' điểm';$('finalNote').textContent=s.host?'Chọn chơi ván mới để đổi sang 3 chủ đề khác.':'Chờ chủ phòng tạo ván tiếp theo.';
+ $('podium').style.gridTemplateColumns='repeat('+Math.min(3,list.length)+',minmax(0,1fr))';$('podium').replaceChildren(...list.slice(0,3).map((p,i)=>{const rank=1+list.findIndex(x=>x.score===p.score);const d=make('div','podium-item'+(rank===1?' winner':''));const name=make('span','pod-name',p.name);name.title=p.name;d.append(make('span','medal',['🥇','🥈','🥉'][rank-1]||String(rank)),make('span','face',p.avatar),name,make('span','pod-score',fmt(p.score)));return d;}))}
+}
+function tick(){
+ if((phase==='play'||phase==='reveal')&&current){
+  const reveal=phase==='reveal',duration=reveal?3000:20000,left=Math.max(0,Math.min(duration,deadline-performance.now())),points=reveal?current.delta:Math.ceil(left/20);
+  $('clock').textContent=(left/1000).toFixed(1)+'s';
+  $('points').textContent=fmt(points);
+  $('timefill').style.width=100*left/duration+'%';$('fill').style.width=points/10+'%';
+  $('timefill').style.background=reveal?'#78e8b7':left<3000?'#ff7188':left<10000?'#f2bd6b':'linear-gradient(90deg,#2387a3,#6df4df)';
+  $('clock').style.color=!reveal&&left<3000?'var(--red)':'#d8ffff';$('send').disabled=left<=0||current.answered;
+ }
+ requestAnimationFrame(tick);
+}
+tick();
+async function action(path){
+ if(busy||!session)return;busy=true;const g=generation;
+ try{const {s,latency}=await api(path);if(g===generation){render(s,latency);error()}}
+ catch(e){if(g===generation)error(e.message)}
+ finally{busy=false}
+}
+$('back').onclick=async()=>{
+ if(!session||busy)return;
+ if((phase==='play'||phase==='reveal')&&!confirm('Bạn muốn rời trận đấu và trở về màn hình chính? Điểm của bạn trong trận này sẽ không được giữ lại.'))return;
+ const oldSession=session;
+ generation++;session=null;current=null;phase='';lastRevision=-1;questionKey='';deadline=0;polling=null;pending=Promise.resolve();
+ clearTimeout(copyTimer);$('copy').textContent='Sao chép link mời';
+ $('answer').value='';$('code').value='';
+ $('game').hidden=true;$('entry').hidden=false;
+ if(location.search){try{history.replaceState(null,'',location.pathname)}catch(e){}}
+ error();$('name').focus({preventScroll:true});
+ // Rời ngay trên giao diện; đồng bộ với máy chủ mà không chặn tạo phòng khác.
+ const g=generation,controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),2500);
+ try{await api('/leave',{},oldSession,controller.signal)}
+ catch(e){if(g===generation&&!/Không tìm thấy phòng|Không có quyền/.test(e.message))error('Đã trở về. Máy chủ chưa xác nhận rời phòng; có thể người chơi cũ vẫn xuất hiện tạm thời.')}
+ finally{clearTimeout(timeout)}
+};
+$('start').onclick=()=>action('/start');$('again').onclick=()=>action('/again');
+$('reset').onclick=()=>{if((phase==='play'||phase==='reveal')&&!confirm('Kết thúc ván hiện tại, đặt lại điểm và đưa mọi người về phòng chờ?'))return;action('/reset')};
+$('form').onsubmit=e=>{
+ e.preventDefault();const value=$('answer').value.trim();
+ if(!value||phase!=='play'||!current||current.answered||performance.now()>=deadline)return;
+ const g=generation,key=questionKey,data={match:current.match,index:current.index,answer:value};
+ $('answer').value='';$('answer').focus({preventScroll:true});error();
+ pending=pending.then(async()=>{
+  if(g!==generation||key!==questionKey||phase!=='play'||current.answered||performance.now()>=deadline)return;
+  try{const {s,latency}=await api('/answer',data);if(g===generation)render(s,latency)}
+  catch(e){if(g===generation&&key===questionKey&&phase==='play')error(e.message)}
+ });
+};
+$('copy').onclick=async()=>{
+ if(!session)return;
+ const url=location.origin+'/?room='+session.code;
+ try{await navigator.clipboard.writeText(url);$('copy').textContent='✓ Đã sao chép';clearTimeout(copyTimer);copyTimer=setTimeout(()=>{$('copy').textContent='Sao chép link mời'},1800)}
+ catch(e){error('Link mời: '+url)}
+};
+</script>
+</body>
+</html>
